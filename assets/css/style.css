@@ -1,0 +1,530 @@
+/* IMPORT FONT PREMIUM */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* BODY BACKGROUND */
+body {
+    background: linear-gradient(135deg, #9dd6c1, #87bcd3);
+    display: flex;
+    height: 100%;
+    overflow-x: hidden;
+}
+
+/* ===============================
+   SIDEBAR
+   =============================== */
+.sidebar {
+    width: 90px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    border-right: 1px solid rgba(255,255,255,0.3);
+    box-shadow: 3px 0 25px rgba(0,0,0,0.18);
+    padding: 25px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: fixed;
+    height: 100%;
+    z-index: 10;
+}
+
+.logo {
+    font-family: "Playfair Display", serif;
+    font-size: 28px;
+    font-weight: 700;
+    background: #000;
+    color: white;
+    padding: 12px 14px;
+    border-radius: 12px;
+    margin-bottom: 35px;
+}
+
+/* MENU */
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.sidebar nav a {
+    text-decoration: none;
+    color: #111;
+    font-size: 13px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: .75;
+    transition: .3s ease;
+}
+
+.sidebar nav a i {
+    font-size: 22px;
+    margin-bottom: 5px;
+    transition: .3s ease;
+}
+
+.sidebar nav a:hover {
+    opacity: 1;
+    transform: scale(1.08);
+}
+
+/* ===============================
+   MAIN CONTAINER
+   =============================== */
+.container {
+    margin-left: 120px;
+    padding: 40px;
+    width: calc(100% - 120px);
+}
+
+/* ===============================
+   HEADER CARD
+   =============================== */
+.header-card {
+    display: flex;
+    background: white;
+    padding: 45px;
+    border-radius: 26px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Dekor diagonal */
+.header-card::before {
+    content: "";
+    position: absolute;
+    left: -100px;
+    top: 0;
+    width: 70%;
+    height: 100%;
+    background: linear-gradient(135deg, #d9f2e3, #bfe4f0);
+    transform: skewX(-12deg);
+    z-index: 1;
+}
+
+/* Foto */
+.photo-box {
+    width: 260px;
+    height: 260px;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.22);
+    position: relative;
+    z-index: 2;
+}
+
+.photo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    cursor: pointer;
+}
+
+/* Profile Info */
+.profile-info {
+    margin-left: 45px;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.profile-info h1 {
+    font-family: "Playfair Display", serif;
+    font-size: 46px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.role {
+    font-size: 18px;
+    margin-top: 6px;
+    color: #4a4a4a;
+    opacity: .85;
+}
+
+/* SOCIAL ICONS */
+.social {
+    margin-top: 20px;
+    display: flex;
+    gap: 20px;
+}
+
+.social a {
+    color: #222;
+    font-size: 22px;
+    transition: .25s;
+}
+
+.social a:hover {
+    color: #008cff;
+    transform: scale(1.2);
+}
+
+/* ===============================
+   CARD UMUM
+   =============================== */
+.card {
+    background: white;
+    padding: 32px;
+    border-radius: 22px;
+    margin-bottom: 35px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.15);
+}
+
+.card {
+    scroll-margin-top: 60px;
+}
+
+.card h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.about-grid {
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+.about-grid div {
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+
+
+.about-grid span {
+    font-weight: 600;
+}
+
+/* LIST */
+.card ul {
+    list-style: none;
+}
+
+.card ul li {
+    padding: 6px 0;
+    font-size: 16px;
+}
+
+/* ===============================
+   PHOTO FULLSCREEN MODAL
+   =============================== */
+.photo-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.78);
+    z-index: 999;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity .25s ease;
+}
+
+.photo-modal.show {
+    opacity: 1;
+}
+
+.photo-modal img {
+    width: 60%;
+    max-width: 600px;
+    border-radius: 20px;
+    border: 10px solid white;
+    box-shadow: 0 0 40px rgba(255,255,255,0.4);
+    transform: scale(.8);
+    transition: .25s;
+}
+
+.photo-modal.show img {
+    transform: scale(1);
+}
+
+/* ===============================
+   RESPONSIVE
+   =============================== */
+
+@media (max-width: 950px) {
+    .header-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .profile-info {
+        margin-left: 0;
+        margin-top: 20px;
+    }
+
+    .photo-box {
+        width: 230px;
+        height: 230px;
+    }
+
+    .profile-info h1 {
+        font-size: 38px;
+    }
+}
+
+@media (max-width: 600px) {
+    .sidebar {
+        width: 75px;
+    }
+
+    .container {
+        margin-left: 95px;
+    }
+
+    .photo-modal img {
+        width: 85%;
+    }
+}
+
+/* ========================================================================
+   RESPONSIVE OPTIMIZED – MULTI DEVICE
+   ======================================================================== */
+
+/* =======================
+   TABLET 900px – 1200px
+   ======================= */
+@media (max-width: 1200px) {
+
+    .container {
+        padding: 30px;
+        margin-left: 110px;
+        width: calc(100% - 110px);
+    }
+
+    .header-card {
+        padding: 35px;
+    }
+
+    .photo-box {
+        width: 230px;
+        height: 230px;
+    }
+
+    .profile-info h1 {
+        font-size: 40px;
+    }
+}
+
+/* =======================
+   TABLET PORTRAIT 768px
+   ======================= */
+@media (max-width: 900px) {
+
+    .sidebar {
+        width: 80px;
+    }
+
+    .sidebar nav a span {
+        display: none; /* hide text, icon only */
+    }
+
+    .container {
+        margin-left: 90px;
+        padding: 25px;
+    }
+
+    .header-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px;
+    }
+
+    .profile-info {
+        margin-left: 0;
+        margin-top: 20px;
+    }
+
+    .photo-box {
+        width: 200px;
+        height: 200px;
+    }
+
+    .profile-info h1 {
+        font-size: 34px;
+    }
+}
+
+/* =======================
+   SMARTPHONE LANDSCAPE
+   ======================= */
+@media (max-width: 700px) {
+
+    .container {
+        padding: 20px;
+        width: calc(100% - 80px);
+    }
+
+    .header-card {
+        padding: 25px;
+    }
+
+    .card {
+        padding: 22px;
+    }
+
+    .card h2 {
+        font-size: 24px;
+    }
+
+    .photo-box {
+        width: 180px;
+        height: 180px;
+    }
+}
+
+/* =======================
+   SMARTPHONE 600px
+   ======================= */
+@media (max-width: 600px) {
+
+    /* Sidebar kecil */
+    .sidebar {
+        width: 70px;
+    }
+
+    .container {
+        margin-left: 80px;
+        padding: 18px;
+        width: calc(100% - 80px);
+    }
+
+    /* Foto & Header */
+    .header-card {
+        padding: 22px;
+        border-radius: 18px;
+    }
+
+    .photo-box {
+        width: 150px;
+        height: 150px;
+    }
+
+    .profile-info h1 {
+        font-size: 28px;
+    }
+
+    .role {
+        font-size: 14px;
+    }
+
+    /* Card */
+    .card {
+        padding: 18px;
+    }
+
+    .card h2 {
+        font-size: 22px;
+    }
+
+    .card ul li {
+        font-size: 14px;
+        padding: 4px 0;
+    }
+
+    /* About grid vertikal */
+    .about-grid {
+        grid-template-columns: 1fr !important;
+        gap: 5px;
+    }
+
+    .about-grid div {
+        font-size: 14px;
+    }
+
+    .photo-modal img {
+        width: 90%;
+        max-width: 350px;
+    }
+}
+
+/* =======================
+   SMALL PHONES 400px
+   ======================= */
+@media (max-width: 400px) {
+
+    .sidebar {
+        width: 60px;
+    }
+
+    .container {
+        margin-left: 70px;
+        padding: 15px;
+    }
+
+    .photo-box {
+        width: 135px;
+        height: 135px;
+    }
+
+    .profile-info h1 {
+        font-size: 24px;
+    }
+
+    .role {
+        font-size: 13px;
+    }
+
+    .social a {
+        font-size: 18px;
+    }
+
+    .card {
+        padding: 15px;
+        border-radius: 16px;
+    }
+
+    .card h2 {
+        font-size: 20px;
+    }
+}
+
+/* =======================
+   VERY SMALL 320px
+   ======================= */
+@media (max-width: 330px) {
+
+    .sidebar {
+        width: 55px;
+    }
+
+    .container {
+        margin-left: 65px;
+        padding: 12px;
+    }
+
+    .photo-box {
+        width: 120px;
+        height: 120px;
+    }
+
+    .profile-info h1 {
+        font-size: 20px;
+    }
+
+    .card {
+        padding: 12px;
+    }
+
+    .card h2 {
+        font-size: 18px;
+    }
+}
